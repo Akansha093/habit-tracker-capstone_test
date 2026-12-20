@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'DetailScreen.dart';
 
 /// Simple model representing a single habit item on the Home Screen.
 class HabitItem {
@@ -268,12 +269,27 @@ class _HomeScreenState extends State<HomeScreen> {
                   },
                 ),
                 onTap: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (_) => HabitDetailScreen(habit: habit),
-                    ),
-                  );
+                    onTap: () {
+  // Build the map expected by the lab's DetailScreen snippet.
+  final selectedItem = {
+    'title': habit.title,
+    'description':
+        '${habit.category} • ${habit.duration} • ${habit.isDone ? 'Done' : 'To Do'}',
+  };
+
+  Navigator.push(
+    context,
+    MaterialPageRoute(
+      builder: (context) => DetailScreen(item: selectedItem),
+    ),
+  );
+},
+                //   Navigator.push(
+                //     context,
+                //     MaterialPageRoute(
+                //       builder: (_) => HabitDetailScreen(habit: habit),
+                //     ),
+                //   );
                 },
               ),
             );
